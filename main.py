@@ -33,6 +33,11 @@ def main():
     if os.path.getsize(src) != os.path.getsize(dst):
         print("copy size mismatch", file=sys.stderr)
         return 1
+    # Confirm the output is really the PNG front page (PNG magic bytes).
+    with open(dst, "rb") as fh:
+        if fh.read(8) != b"\x89PNG\r\n\x1a\n":
+            print("output is not a PNG", file=sys.stderr)
+            return 1
     return 0
 
 
